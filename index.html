@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Miria Feng</title>
 <meta name="description" content="Miria Feng, PhD student in Electrical Engineering at Stanford University.">
-<meta property="og:type" content="website">
+<meta name="author" content="Miria Feng">
+<meta property="og:type" content="profile">
 <meta property="og:title" content="Miria Feng">
 <meta property="og:description" content="PhD student in Electrical Engineering at Stanford University.">
 <meta property="og:url" content="https://miria00.github.io/new/">
@@ -13,129 +14,290 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@MiriaKanameFeng">
 <link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  // Apply the saved or system theme before paint, so the page does not flash.
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (e) {}
+    var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.setAttribute("data-theme", saved || (dark ? "dark" : "light"));
+  })();
+</script>
 <style>
 :root {
+  --max-width: 940px;
+  --accent: #2f5fe0;
+  --accent-soft: rgba(47, 95, 224, 0.1);
   --bg: #ffffff;
-  --fg: #37352f;
-  --muted: rgba(55, 53, 47, 0.65);
-  --divider: rgba(55, 53, 47, 0.16);
-  --hover: rgba(55, 53, 47, 0.08);
-  --link-line: rgba(55, 53, 47, 0.4);
-  --note-bg: #f1f1ef;
+  --bg-elevated: #f7f8fa;
+  --bg-card: #ffffff;
+  --text: #1a1d24;
+  --text-muted: #5b6471;
+  --text-faint: #8a94a3;
+  --border: #e7eaef;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px rgba(16, 24, 40, 0.06);
+  --radius: 14px;
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #191919;
-    --fg: rgba(255, 255, 255, 0.81);
-    --muted: rgba(255, 255, 255, 0.55);
-    --divider: rgba(255, 255, 255, 0.13);
-    --hover: rgba(255, 255, 255, 0.06);
-    --link-line: rgba(255, 255, 255, 0.35);
-    --note-bg: #252525;
+  :root:not([data-theme="light"]) {
+    --accent: #7aa2ff;
+    --accent-soft: rgba(122, 162, 255, 0.14);
+    --bg: #0e1116;
+    --bg-elevated: #161b22;
+    --bg-card: #161b22;
+    --text: #e6e9ef;
+    --text-muted: #9aa4b2;
+    --text-faint: #6b7682;
+    --border: #242b35;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
     color-scheme: dark;
   }
 }
+:root[data-theme="dark"] {
+  --accent: #7aa2ff;
+  --accent-soft: rgba(122, 162, 255, 0.14);
+  --bg: #0e1116;
+  --bg-elevated: #161b22;
+  --bg-card: #161b22;
+  --text: #e6e9ef;
+  --text-muted: #9aa4b2;
+  --text-faint: #6b7682;
+  --border: #242b35;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
   margin: 0;
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--text);
   background: var(--bg);
-  color: var(--fg);
-  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol";
-  font-size: 16px;
-  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background 0.25s ease, color 0.25s ease;
 }
-img { max-width: 100%; height: auto; display: block; }
-.band {
-  height: 10px;
-  background: linear-gradient(90deg, #060f2e 0%, #0c1d52 38%, #2a1150 70%, #3e0f4f 100%);
-}
-.page {
-  max-width: 760px;
+a { color: var(--accent); text-decoration: none; transition: color 0.15s ease; }
+a:hover { text-decoration: underline; }
+img { max-width: 100%; }
+
+.container {
+  max-width: var(--max-width);
   margin: 0 auto;
-  padding-top: 64px;
-  padding-bottom: 64px;
   padding-left: max(24px, env(safe-area-inset-left, 0px));
   padding-right: max(24px, env(safe-area-inset-right, 0px));
 }
-.intro {
+
+/* Nav */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding-top: env(safe-area-inset-top, 0px);
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding-block: 12px;
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
   display: flex;
   align-items: center;
-  gap: 36px;
+  gap: 16px;
 }
-.photo {
-  width: 180px;
-  height: 180px;
+.nav-brand {
+  font-weight: 700;
+  color: var(--text);
+  font-size: 16px;
+  margin-right: auto;
+  letter-spacing: -0.01em;
+}
+.nav-brand:hover { text-decoration: none; color: var(--accent); }
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-card);
+  color: var(--text-muted);
+  cursor: pointer;
   flex: none;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
+.theme-toggle svg { width: 18px; height: 18px; }
+.theme-toggle .moon { display: none; }
+:root[data-theme="dark"] .theme-toggle .sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .moon { display: block; }
+
+/* Hero */
+.hero {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 40px;
+  align-items: center;
+  padding: 64px 0 40px;
+}
+.hero > div { min-width: 0; }
+.hero-photo {
+  display: block;
+  width: 220px;
+  height: 220px;
   border-radius: 50%;
   object-fit: cover;
+  box-shadow: var(--shadow);
+  border: 4px solid var(--bg-card);
 }
-.intro .text { min-width: 0; }
-h1 {
-  font-size: 40px;
-  font-weight: 700;
-  line-height: 1.2;
+.hero h1 {
   margin: 0 0 6px;
+  font-size: 38px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+  text-wrap: balance;
 }
-.role { margin: 0; font-size: 1.15em; }
-.affil { margin: 2px 0 0; color: var(--muted); }
-.links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
-.links a {
+.hero .role { font-size: 19px; color: var(--text); font-weight: 600; margin: 0 0 4px; }
+.hero .affil { color: var(--text-muted); margin: 0 0 18px; font-size: 16px; }
+
+.socials { display: flex; flex-wrap: wrap; gap: 10px; }
+.socials a {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border: 1px solid var(--divider);
-  border-radius: 6px;
-  font-size: 14px;
+  gap: 7px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-size: 14.5px;
   font-weight: 500;
-  color: var(--fg);
+  line-height: 1.4;
+}
+.socials a:hover {
   text-decoration: none;
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
 }
-.links a:hover { background: var(--hover); }
-.links svg { width: 14px; height: 14px; fill: currentColor; flex: none; }
+.socials svg { width: 16px; height: 16px; flex: none; }
+
+/* Sections */
+section { padding: 34px 0; border-top: 1px solid var(--border); }
 .note {
-  margin-top: 48px;
-  padding: 16px 18px;
-  border-radius: 10px;
-  background: var(--note-bg);
   display: flex;
-  gap: 10px;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 14px 18px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 18px;
+  color: var(--text);
 }
-.note .icon { font-size: 1.3em; line-height: 1.25; }
-.note p { margin: 0; }
-footer { margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--divider); font-size: 14px; color: var(--muted); }
-@media (max-width: 600px) {
-  .intro { flex-direction: column; align-items: flex-start; gap: 20px; }
-  .photo { width: 150px; height: 150px; }
-  h1 { font-size: 34px; }
-  .page { padding-top: 40px; }
+.note svg { width: 20px; height: 20px; flex: none; color: var(--accent); }
+
+/* Footer */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 32px 0 48px;
+  color: var(--text-faint);
+  font-size: 14px;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 22px;
+    padding: 40px 0 30px;
+  }
+  .hero-photo { width: 160px; height: 160px; margin: 0 auto; }
+  .hero h1 { font-size: 30px; }
+  .socials { justify-content: center; }
+  .note { font-size: 16px; }
 }
 </style>
 </head>
 <body>
-<div class="band" role="presentation"></div>
-<main class="page">
-  <section class="intro">
-    <img class="photo" src="assets/profile.jpg" alt="Miria Feng" width="600" height="600">
-    <div class="text">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-brand">Miria Feng</a>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</nav>
+
+<a id="top"></a>
+<main class="container">
+
+  <header class="hero">
+    <img class="hero-photo" src="assets/profile.jpg" alt="Miria Feng" width="600" height="600">
+    <div>
       <h1>Miria Feng</h1>
       <p class="role">PhD student, Electrical Engineering</p>
       <p class="affil">Stanford University</p>
-      <nav class="links">
-        <a href="mailto:miria00@stanford.edu">✉️ miria00@stanford.edu</a>
-        <a href="https://profiles.stanford.edu/miria-feng">🌲 Stanford Profile</a>
-        <a href="https://x.com/MiriaKanameFeng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>@MiriaKanameFeng</a>
-        <a href="https://github.com/miria00"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
-      </nav>
+      <div class="socials">
+        <a href="mailto:miria00@stanford.edu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          miria00@stanford.edu
+        </a>
+        <a href="https://profiles.stanford.edu/miria-feng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          Stanford Profile
+        </a>
+        <a href="https://x.com/MiriaKanameFeng">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          @MiriaKanameFeng
+        </a>
+        <a href="https://github.com/miria00">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+      </div>
     </div>
+  </header>
+
+  <section>
+    <p class="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      To be updated after NeurIPS Sydney.
+    </p>
   </section>
 
-  <div class="note">
-    <div class="icon">🗓️</div>
-    <p>To be updated after NeurIPS Sydney.</p>
-  </div>
-
-  <footer>Miria Feng · Stanford University</footer>
 </main>
+
+<footer>
+  <div class="container">&copy; 2026 Miria Feng &middot; Stanford University</div>
+</footer>
+
+<script>
+  document.getElementById("theme-toggle").addEventListener("click", function () {
+    var root = document.documentElement;
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+</script>
+
 </body>
 </html>
